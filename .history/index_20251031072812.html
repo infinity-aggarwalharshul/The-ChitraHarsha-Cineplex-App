@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The ChitraHarsha Rasmanch</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icon Library (for social media) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0a0a1a;
+        color: #e0e0e0;
+      }
+      /* Futuristic Glowing Effects */
+      .glow-effect {
+        box-shadow: 0 0 5px rgba(79, 70, 229, 0.5),
+          0 0 10px rgba(79, 70, 229, 0.4), 0 0 15px rgba(79, 70, 229, 0.3);
+      }
+      .btn-primary {
+        @apply bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-indigo-700 transition-all duration-300;
+      }
+      .btn-primary-glow {
+        @apply btn-primary glow-effect;
+      }
+      .modal-backdrop {
+        @apply fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4 hidden;
+      }
+      .modal-content {
+        @apply bg-gray-900 text-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-indigo-500/30;
+      }
+      .tab-button {
+        @apply py-2 px-4 font-medium text-gray-400 border-b-2 border-transparent hover:text-white hover:border-indigo-500 transition-all;
+      }
+      .tab-button.active {
+        @apply text-white border-indigo-500;
+      }
+      .form-input {
+        @apply w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500;
+      }
+      /* Custom scrollbar for generated content */
+      .generated-content {
+        max-height: 60vh;
+        overflow-y: auto;
+        /* This CSS rule respects newlines and paragraphs from the AI */
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        line-height: 1.6;
+      }
+      .generated-content::-webkit-scrollbar {
+        width: 8px;
+      }
+      .generated-content::-webkit-scrollbar-track {
+        background: #1f2937;
+      }
+      .generated-content::-webkit-scrollbar-thumb {
+        background-color: #4f46e5;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Header -->
+    <header
+      class="bg-gray-900/80 backdrop-blur-md sticky top-0 z-40 border-b border-indigo-500/20"
+    >
+      <nav
+        class="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16"
+      >
+        <div class="text-2xl font-bold text-white">
+          <span class="text-indigo-400">ChitraHarsha</span> Rasmanch
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#" class="text-gray-300 hover:text-white transition">Home</a>
+          <a href="#tech" class="text-gray-300 hover:text-white transition"
+            >Our Tech</a
+          >
+          <a href="#security" class="text-gray-300 hover:text-white transition"
+            >Security</a
+          >
+          <a href="#careers" class="text-gray-300 hover:text-white transition"
+            >Careers</a
+          >
+          <button
+            id="ai-chat-btn"
+            class="text-gray-300 hover:text-white transition"
+          >
+            AI Concierge
+          </button>
+        </div>
+        <div id="auth-container">
+          <button id="login-register-btn" class="btn-primary-glow">
+            Login / Register
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Hero Section -->
+      <section class="text-center my-16">
+        <h1
+          class="text-4xl md:text-6xl font-extrabold text-white leading-tight"
+        >
+          The Future of Cinema.
+          <span class="block text-indigo-400">Powered by AI.</span>
+        </h1>
+        <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+          Welcome to The ChitraHarsha Rasmanch. Experience the next generation
+          of entertainment, all reimagined.
+        </p>
+        <button class="mt-8 btn-primary-glow px-8 py-3 text-lg">
+          Book Your Experience
+        </button>
+      </section>
+
+      <!-- Our Tech Section -->
+      <section id="tech" class="my-20">
+        <h2 class="text-3xl font-bold text-center text-white mb-8">
+          Hi-Tech & "Made in India"
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Tech Card 1 -->
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-indigo-500/20 shadow-lg"
+          >
+            <h3 class="text-xl font-semibold text-white">
+              4DX & Immersive Sound
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Feel the action with motion seats, wind, rain, and scent effects,
+              combined with crystal-clear Dolby Atmos audio.
+            </p>
+          </div>
+          <!-- Tech Card 2 -->
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-indigo-500/20 shadow-lg"
+          >
+            <h3 class="text-xl font-semibold text-white">
+              AI-Powered Convenience
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Our NLP-powered AI concierge can book tickets, suggest movies, and
+              answer your questions 24/7.
+            </p>
+          </div>
+          <!-- Tech Card 3 -->
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-indigo-500/20 shadow-lg"
+          >
+            <h3 class="text-xl font-semibold text-white">
+              Quantum-Ready Database
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Powered by a 10 Trillion row SQL database, our system provides
+              instant query results and unparalleled backend support.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security & Trust Section (NEW) -->
+      <section id="security" class="my-20">
+        <h2 class="text-3xl font-bold text-center text-white mb-8">
+          Security & Trust
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Security Card 1 -->
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-blue-500/20 shadow-lg"
+          >
+            <h3 class="text-xl font-semibold text-white">
+              High-Level Encryption
+            </h3>
+            <p class="mt-2 text-gray-400">
+              All your data, from login to payment, is secured with
+              quantum-resistant encryption and blockchain-managed logs.
+            </p>
+          </div>
+          <!-- Security Card 2 -->
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-blue-500/20 shadow-lg"
+          >
+            <h3 class="text-xl font-semibold text-white">
+              Dark Web Monitoring
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Our AI systems proactively monitor for threats, ensuring user
+              credentials and company data are safe from breaches.
+            </p>
+          </div>
+          <!-- Security Card 3 -->
+          <div
+            class="bg-gray-800/50 p-6 rounded-xl border border-blue-500/20 shadow-lg"
+          >
+            <h3 class="text-xl font-semibold text-white">
+              Phishing & Malware Defense
+            </h3>
+            <p class="mt-2 text-gray-400">
+              We adhere to all Google Safe Browsing and search engine rules,
+              protecting our users from all forms of malicious attacks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Global Services Section -->
+      <section
+        id="global"
+        class="my-20 text-center bg-gray-800/50 p-10 rounded-2xl border border-indigo-500/20"
+      >
+        <h2 class="text-3xl font-bold text-white">Global Services</h2>
+        <p class="mt-4 text-gray-400 max-w-xl mx-auto">
+          Book tickets from anywhere or invest in CHC. Our live currency
+          tracking ensures seamless international transactions.
+        </p>
+        <button id="currency-converter-btn" class="mt-6 btn-primary-glow">
+          Live Currency Converter
+        </button>
+      </section>
+
+      <!-- Careers Section -->
+      <section id="careers" class="my-20 text-center">
+        <h2 class="text-3xl font-bold text-white">Join Our Team</h2>
+        <p class="mt-4 text-gray-400 max-w-xl mx-auto">
+          We're building the future of entertainment and looking for talent in
+          all departments. Apply today and get your ChitraHarsha Virtual ID.
+        </p>
+        <button id="apply-now-btn" class="mt-6 btn-primary-glow">
+          Apply Now
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-indigo-500/20 mt-20 py-10">
+      <div
+        class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500"
+      >
+        <div class="flex justify-center space-x-6 mb-6">
+          <button data-content-type="about" class="hover:text-white transition">
+            About Us
+          </button>
+          <button data-content-type="faqs" class="hover:text-white transition">
+            FAQs
+          </button>
+          <button
+            data-content-type="privacy"
+            class="hover:text-white transition"
+          >
+            Privacy Policy
+          </button>
+          <button data-content-type="terms" class="hover:text-white transition">
+            Terms & Conditions
+          </button>
+        </div>
+        <!-- Social Media Icons -->
+        <div class="flex justify-center space-x-6 mb-6">
+          <a
+            href="#"
+            class="hover:text-indigo-400 transition"
+            aria-label="Facebook"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a
+            href="#"
+            class="hover:text-indigo-400 transition"
+            aria-label="Twitter / X"
+            ><i class="fab fa-twitter"></i
+          ></a>
+          <a
+            href="#"
+            class="hover:text-indigo-400 transition"
+            aria-label="Instagram"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a
+            href="#"
+            class="hover:text-indigo-400 transition"
+            aria-label="LinkedIn"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+          <a
+            href="#"
+            class="hover:text-indigo-400 transition"
+            aria-label="YouTube"
+            ><i class="fab fa-youtube"></i
+          ></a>
+        </div>
+        <button
+          id="download-app-btn"
+          class="mb-6 bg-gray-800 text-gray-300 py-2 px-4 rounded-lg hover:bg-gray-700 transition"
+        >
+          <i class="fas fa-download mr-2"></i> Download App
+        </button>
+        <p>
+          &copy; 2025 The ChitraHarshaVPK Ventures Pvt Ltd. All rights reserved.
+        </p>
+        <p class="mt-2">
+          Proudly "Made in India" and adhering to all Government of India rules
+          and regulations.
+        </p>
+      </div>
+    </footer>
+
+    <!-- === MODALS === -->
+
+    <!-- Login/Register Modal -->
+    <div id="auth-modal" class="modal-backdrop">
+      <div class="modal-content max-w-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-semibold">Welcome</h2>
+          <button
+            class="text-gray-400 hover:text-white"
+            onclick="closeModal('auth-modal')"
+          >
+            &times;
+          </button>
+        </div>
+        <!-- Tabs -->
+        <div class="border-b border-gray-700">
+          <nav class="flex flex-wrap">
+            <button class="tab-button active" data-tab="customer-login">
+              Customer Login
+            </button>
+            <button class="tab-button" data-tab="job-applicant">
+              Job Applicant Registration
+            </button>
+          </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content-container" class="mt-6">
+          <!-- Customer Login Tab -->
+          <div id="customer-login-tab" class="space-y-4">
+            <h3 class="text-xl font-medium">Login to Your Account</h3>
+            <div>
+              <label
+                for="login-email"
+                class="block text-sm font-medium text-gray-300"
+                >Email / Mobile No.</label
+              >
+              <input type="text" id="login-email" class="form-input mt-1" />
+            </div>
+            <div>
+              <label
+                for="login-password"
+                class="block text-sm font-medium text-gray-300"
+                >Password</label
+              >
+              <input
+                type="password"
+                id="login-password"
+                class="form-input mt-1"
+              />
+            </div>
+            <div class="flex items-center justify-between">
+              <button id="login-btn" class="btn-primary w-full">Login</button>
+              <button
+                class="ml-4 w-full bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-600 transition"
+              >
+                Use Passkey
+              </button>
+            </div>
+          </div>
+
+          <!-- Job Applicant Registration Tab -->
+          <div
+            id="job-applicant-tab"
+            class="hidden space-y-4 max-h-[60vh] overflow-y-auto pr-2"
+          >
+            <h3 class="text-xl font-medium">Apply for a Role</h3>
+            <p class="text-sm text-gray-400">
+              Complete your profile to get your ChitraHarsha Virtual ID.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Full Name</label
+                >
+                <input type="text" id="reg-name" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Email</label
+                >
+                <input type="email" id="reg-email" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Mobile Number</label
+                >
+                <input type="tel" id="reg-mobile" class="form-input mt-1" />
+              </div>
+              <!-- Department List -->
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Department</label
+                >
+                <select id="reg-department" class="form-input mt-1">
+                  <option value="" disabled selected>Select Department</option>
+                  <option value="hr">HR Department</option>
+                  <option value="finance">Finance Department</option>
+                  <option value="ceo">CEO Department</option>
+                  <option value="brainstorming">Brainstorming Sessions</option>
+                  <option value="data_analyst">Data Analyst Department</option>
+                  <option value="data_scientist">
+                    Data Scientist Department
+                  </option>
+                  <option value="research">Research & Development</option>
+                  <option value="shareholders">Shareholders Department</option>
+                  <option value="meeting_rooms">
+                    Meeting Rooms Department
+                  </option>
+                  <option value="cctv">CCTV Monitoring Room</option>
+                  <option value="design">Interior Designer Department</option>
+                  <option value="transport">Transport Department</option>
+                  <option value="emergency">Emergency Conditions</option>
+                  <option value="cleaning">Cleaning Staff</option>
+                  <option value="peons">Peons</option>
+                  <option value="canteen">Canteen (Chef/Cook)</option>
+                  <option value="floor_cleaners">Floor Cleaners</option>
+                  <option value="security">Security Guards</option>
+                  <option value="guest_services">
+                    Guest Services (Cineplex)
+                  </option>
+                  <option value="f&b">Food & Beverage (Cineplex)</option>
+                  <option value="technical_ops">
+                    Technical Operations (Cineplex)
+                  </option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Address / Street</label
+                >
+                <input type="text" id="reg-address" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >City</label
+                >
+                <input type="text" id="reg-city" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >State</label
+                >
+                <input type="text" id="reg-state" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Pin Code</label
+                >
+                <input type="text" id="reg-pincode" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >ID Proof (Aadhaar/PAN)</label
+                >
+                <input type="text" id="reg-id" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Bank Account Number</label
+                >
+                <input type="text" id="reg-bank-ac" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Bank Name</label
+                >
+                <input type="text" id="reg-bank-name" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >IFSC Code</label
+                >
+                <input type="text" id="reg-ifsc" class="form-input mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-300"
+                  >Create Password</label
+                >
+                <input
+                  type="password"
+                  id="reg-password"
+                  class="form-input mt-1"
+                />
+              </div>
+            </div>
+
+            <button id="register-btn" class="btn-primary-glow w-full">
+              Register & Create Virtual ID
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal-backdrop">
+      <div class="modal-content max-w-md">
+        <h2 class="text-2xl font-semibold mb-4">Complete Your Booking</h2>
+        <p class="text-gray-400 mb-6">
+          Select your payment method. This booking will be secured on our
+          blockchain-verified ticketing system.
+        </p>
+        <div class="space-y-4">
+          <button
+            class="w-full bg-blue-600 text-white p-4 rounded-lg flex items-center justify-center font-semibold hover:bg-blue-700 transition"
+          >
+            <span class="mr-2">🇮🇳</span> Pay with The ChitraHarsha VPK Pay (UPI)
+          </button>
+          <button
+            class="w-full bg-yellow-500 text-black p-4 rounded-lg flex items-center justify-center font-semibold hover:bg-yellow-600 transition"
+          >
+            <span class="mr-2">💰</span> Pay with CHC (Crypto)
+          </button>
+        </div>
+        <button
+          class="mt-6 w-full text-gray-400 hover:text-white"
+          onclick="closeModal('payment-modal')"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div id="chat-modal" class="modal-backdrop">
+      <div class="modal-content max-w-md">
+        <h2 class="text-2xl font-semibold mb-4">AI Concierge</h2>
+        <div
+          class="h-64 bg-gray-800 rounded-lg p-4 flex flex-col space-y-2 overflow-y-auto"
+        >
+          <div class="bg-indigo-600 p-2 rounded-lg self-start text-white">
+            Hello! How can I help you today?
+          </div>
+          <div class="bg-gray-700 p-2 rounded-lg self-end text-white">
+            Show me action movies this evening.
+          </div>
+        </div>
+        <input
+          type="text"
+          class="form-input mt-4"
+          placeholder="Type your message..."
+        />
+        <button
+          class="mt-4 w-full btn-primary"
+          onclick="closeModal('chat-modal')"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Generic Content Modal (for About, Privacy, etc.) -->
+    <div id="content-modal" class="modal-backdrop">
+      <div class="modal-content max-w-3xl">
+        <div class="flex justify-between items-center mb-4">
+          <h2 id="content-modal-title" class="text-2xl font-semibold"></h2>
+          <button
+            class="text-gray-400 hover:text-white"
+            onclick="closeModal('content-modal')"
+          >
+            &times;
+          </button>
+        </div>
+        <div id="content-modal-body" class="generated-content p-2 pr-4">
+          <p>Loading content with AI...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status/Message Modal -->
+    <div id="status-modal" class="modal-backdrop">
+      <div class="modal-content max-w-sm">
+        <h2
+          id="status-modal-title"
+          class="text-xl font-semibold text-center"
+        ></h2>
+        <p id="status-modal-message" class="text-gray-400 text-center mt-2"></p>
+        <button
+          class="mt-6 w-full btn-primary"
+          onclick="closeModal('status-modal')"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+
+    <!-- Currency Converter Modal -->
+    <div id="currency-modal" class="modal-backdrop">
+      <div class="modal-content max-w-md">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-semibold">Live Currency Converter</h2>
+          <button
+            class="text-gray-400 hover:text-white"
+            onclick="closeModal('currency-modal')"
+          >
+            &times;
+          </button>
+        </div>
+        <p class="text-gray-400 mb-6">
+          Live rates for international bookings and CHC investments. (Powered by
+          AI-monitored live tracking)
+        </p>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300"
+              >INR (₹)</label
+            >
+            <input
+              type="number"
+              id="inr-input"
+              class="form-input mt-1"
+              placeholder="1000"
+            />
+          </div>
+          <div class="text-center text-gray-400">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300"
+              >USD ($)</label
+            >
+            <input
+              type="number"
+              id="usd-input"
+              class="form-input mt-1"
+              placeholder="12.00"
+            />
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 mt-4 text-center">
+          Rates are simulated. A real API (e.g., Binance) would be used.
+        </p>
+        <button
+          class="mt-6 w-full btn-primary"
+          onclick="closeModal('currency-modal')"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script type="module">
+      // Firebase Core Imports
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        signInAnonymously,
+        signInWithCustomToken,
+        onAuthStateChanged,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        collection,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // --- Firebase Config and Auth ---
+      // These variables are injected by the environment.
+      const firebaseConfig = JSON.parse(
+        typeof __firebase_config !== "undefined" ? __firebase_config : "{}"
+      );
+      const initialAuthToken =
+        typeof __initial_auth_token !== "undefined"
+          ? __initial_auth_token
+          : null;
+      const appId =
+        typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+
+      let app, auth, db, userId;
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+      } catch (e) {
+        console.error("Firebase initialization failed:", e);
+        showStatus(
+          "Error",
+          "Could not connect to services. Please refresh.",
+          true
+        );
+      }
+
+      // Auth state listener
+      onAuthStateChanged(auth, (user) => {
+        const authContainer = document.getElementById("auth-container");
+        if (user) {
+          userId = user.uid;
+          console.log("User is signed in:", userId);
+          authContainer.innerHTML = `<span class="text-indigo-300">Welcome!</span>`;
+          // We could fetch user profile here and show name/Virtual ID
+        } else {
+          userId = null;
+          console.log("User is signed out.");
+          authContainer.innerHTML = `<button id="login-register-btn" class="btn-primary-glow">Login / Register</button>`;
+          document
+            .getElementById("login-register-btn")
+            .addEventListener("click", () => openModal("auth-modal"));
+        }
+      });
+
+      // Sign in with token or anonymously
+      async function A() {
+        try {
+          if (initialAuthToken) {
+            await signInWithCustomToken(auth, initialAuthToken);
+          } else {
+            await signInAnonymously(auth);
+          }
+        } catch (error) {
+          console.error("Authentication error:", error);
+          showStatus("Auth Error", "Could not authenticate user.", true);
+        }
+      }
+      A(); // Initial auth call
+
+      // --- Modal & Tab Logic ---
+      window.openModal = (modalId) => {
+        document.getElementById(modalId).classList.remove("hidden");
+      };
+      window.closeModal = (modalId) => {
+        document.getElementById(modalId).classList.add("hidden");
+      };
+
+      // Status Modal
+      function showStatus(title, message, isError = false) {
+        document.getElementById("status-modal-title").textContent = title;
+        document.getElementById("status-modal-message").textContent = message;
+        if (isError) {
+          document
+            .getElementById("status-modal-title")
+            .classList.add("text-red-500");
+        } else {
+          document
+            .getElementById("status-modal-title")
+            .classList.remove("text-red-500");
+        }
+        openModal("status-modal");
+      }
+
+      // Auth Modal Tab Switching
+      const tabButtons = document.querySelectorAll(".tab-button");
+      const tabContents = document.getElementById(
+        "tab-content-container"
+      ).children;
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          tabButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          Array.from(tabContents).forEach((content) =>
+            content.classList.add("hidden")
+          );
+
+          const tabId = button.getAttribute("data-tab") + "-tab";
+          document.getElementById(tabId).classList.remove("hidden");
+        });
+      });
+
+      // --- Button Event Listeners ---
+      document
+        .getElementById("login-register-btn")
+        ?.addEventListener("click", () => openModal("auth-modal"));
+      document.getElementById("apply-now-btn").addEventListener("click", () => {
+        openModal("auth-modal");
+        // Switch to the job applicant tab
+        document.querySelector('.tab-button[data-tab="job-applicant"]').click();
+      });
+      document
+        .getElementById("ai-chat-btn")
+        .addEventListener("click", () => openModal("chat-modal"));
+      document
+        .getElementById("currency-converter-btn")
+        .addEventListener("click", () => openModal("currency-modal"));
+
+      // UPDATED Download App Button
+      document
+        .getElementById("download-app-btn")
+        .addEventListener("click", () => {
+          showStatus(
+            "Download Client",
+            "Our client is protected by Google Safe Browsing and dark web monitoring. It integrates with our 10 Trillion SQL Database for instant responses."
+          );
+        });
+
+      // Example: Trigger payment modal from booking button
+      document
+        .querySelector(".btn-primary-glow.px-8")
+        .addEventListener("click", () => {
+          openModal("payment-modal");
+        });
+
+      // --- Firebase Auth & Firestore Logic ---
+
+      // 1. Job Applicant Registration
+      document
+        .getElementById("register-btn")
+        .addEventListener("click", async () => {
+          const email = document.getElementById("reg-email").value;
+          const password = document.getElementById("reg-password").value;
+
+          // Collect all other data from the form
+          const userData = {
+            name: document.getElementById("reg-name").value,
+            email: email,
+            mobile: document.getElementById("reg-mobile").value,
+            department: document.getElementById("reg-department").value,
+            address: document.getElementById("reg-address").value,
+            city: document.getElementById("reg-city").value,
+            state: document.getElementById("reg-state").value,
+            pincode: document.getElementById("reg-pincode").value,
+            idProof: document.getElementById("reg-id").value,
+            bankAccount: document.getElementById("reg-bank-ac").value,
+            bankName: document.getElementById("reg-bank-name").value,
+            ifsc: document.getElementById("reg-ifsc").value,
+          };
+
+          if (!email || !password || !userData.name || !userData.department) {
+            showStatus(
+              "Error",
+              "Please fill in all required fields (Name, Email, Department, Password).",
+              true
+            );
+            return;
+          }
+
+          try {
+            // Create user in Auth
+            const userCredential = await createUserWithEmailAndPassword(
+              auth,
+              email,
+              password
+            );
+            const user = userCredential.user;
+
+            // Generate Virtual ID
+            const virtualId = `CHVPK-${user.uid.substring(0, 8).toUpperCase()}`;
+            userData.virtualId = virtualId;
+
+            // Save extended data to Firestore
+            // Path: artifacts/{appId}/users/{userId}/profile/{profileDoc}
+            const userDocRef = doc(
+              db,
+              `artifacts/${appId}/users/${user.uid}/profile`,
+              "data"
+            );
+            await setDoc(userDocRef, userData);
+
+            closeModal("auth-modal");
+            showStatus(
+              "Success!",
+              `Registration complete. Your Virtual ID is: ${virtualId}. You are now logged in.`
+            );
+          } catch (error) {
+            console.error("Registration Error:", error);
+            showStatus("Registration Error", error.message, true);
+          }
+        });
+
+      // 2. Customer Login
+      document
+        .getElementById("login-btn")
+        .addEventListener("click", async () => {
+          const email = document.getElementById("login-email").value;
+          const password = document.getElementById("login-password").value;
+
+          if (!email || !password) {
+            showStatus(
+              "Error",
+              "Please enter email/mobile and password.",
+              true
+            );
+            return;
+          }
+
+          try {
+            // Using email login, but field is labeled email/mobile
+            await signInWithEmailAndPassword(auth, email, password);
+            closeModal("auth-modal");
+            showStatus(
+              "Login Successful",
+              "Welcome back to The ChitraHarsha Rasmanch!"
+            );
+          } catch (error) {
+            console.error("Login Error:", error);
+            showStatus("Login Error", error.message, true);
+          }
+        });
+
+      // --- Currency Converter Logic ---
+      const inrInput = document.getElementById("inr-input");
+      const usdInput = document.getElementById("usd-input");
+      const simulatedRate = 0.012; // 1 INR = 0.012 USD (Example rate)
+
+      inrInput.addEventListener("input", (e) => {
+        const inrValue = parseFloat(e.target.value);
+        if (isNaN(inrValue)) {
+          usdInput.value = "";
+          return;
+        }
+        usdInput.value = (inrValue * simulatedRate).toFixed(2);
+      });
+
+      usdInput.addEventListener("input", (e) => {
+        const usdValue = parseFloat(e.target.value);
+        if (isNaN(usdValue)) {
+          inrInput.value = "";
+          return;
+        }
+        inrInput.value = (usdValue / simulatedRate).toFixed(2);
+      });
+
+      // --- AI (Gemini) Content Generation ---
+      const geminiApiKey = ""; // API key is handled by the environment
+      const geminiApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${geminiApiKey}`;
+
+      const contentCache = {}; // Cache for generated content
+
+      async function fetchGeneratedContent(prompt, systemInstruction) {
+        const cacheKey = systemInstruction;
+        if (contentCache[cacheKey]) {
+          return contentCache[cacheKey];
+        }
+
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          systemInstruction: {
+            parts: [{ text: systemInstruction }],
+          },
+        };
+
+        try {
+          const response = await fetch(geminiApiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error(`API Error: ${response.statusText}`);
+          }
+
+          const result = await response.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+          if (text) {
+            contentCache[cacheKey] = text; // Save to cache
+            return text;
+          } else {
+            throw new Error("Invalid response from AI.");
+          }
+        } catch (error) {
+          console.error("Gemini API call failed:", error);
+          return "Error loading content. Please try again later.";
+        }
+      }
+
+      // Footer links content generation
+      document
+        .querySelectorAll("footer button[data-content-type]")
+        .forEach((button) => {
+          button.addEventListener("click", async (e) => {
+            const type = e.target.dataset.contentType;
+            const titleEl = document.getElementById("content-modal-title");
+            const bodyEl = document.getElementById("content-modal-body");
+
+            titleEl.textContent = "Loading...";
+            bodyEl.innerHTML = `<p>Loading AI-generated content...</p>`;
+            openModal("content-modal");
+
+            let prompt, systemInstruction, title;
+
+            // Common instruction for paragraph spacing
+            const formattingInstruction =
+              "Please format the response with clear, separate paragraphs (add a blank line between paragraphs).";
+
+            switch (type) {
+              case "about":
+                title = "About The ChitraHarsha Rasmanch";
+                systemInstruction =
+                  "You are a professional marketing writer for The ChitraHarsha Rasmanch, a high-tech, AI-driven, 'Made in India' theatre. Your tone is futuristic, inspiring, and proud.";
+                prompt = `Write an 'About Us' page (approx. 300 words) for 'The ChitraHarsha Rasmanch'. We focus on:
+1.  **Technology**: Cutting-edge 4DX, Onyx LED screens, Dolby Atmos.
+2.  **AI & Backend**: AI-powered concierge, dynamic pricing, blockchain-secured tickets, and a 10 Trillion SQL backend.
+3.  **Security**: Proactive dark web monitoring, malware/phishing defense, and compliance with Google Safe Browsing rules.
+4.  **Core Value**: Emphasize 'Made in India' pride and full compliance with all Indian government regulations.
+${formattingInstruction}`;
+                break;
+              case "privacy":
+                title = "Privacy Policy";
+                systemInstruction =
+                  "You are a legal and compliance expert for The ChitraHarshaVPK Ventures, an Indian high-tech company. Your tone is formal, clear, and comprehensive.";
+                prompt = `Generate a Privacy Policy for 'The ChitraHarsha Rasmanch' web app. It MUST cover:
+1.  **Data Collection**: User registration (name, email, mobile), Job applications (Address, ID Proof, Bank Details for payroll).
+2.  **Use of Data**: AI recommendations, processing job applications, automated payroll.
+3.  **Data Security**: Mention high-level encryption, blockchain-managed logs, proactive dark web monitoring, and malware/phishing prevention systems.
+4.  **Compliance**: State that we comply with Indian government regulations (IT Act, DPDP Act) and global standards like Google's Safe Browsing policies to ensure user safety.
+5.  **User Rights**: How users can access or request deletion of their data.
+${formattingInstruction}`;
+                break;
+              case "terms":
+                title = "Terms & Conditions";
+                systemInstruction =
+                  "You are a legal and compliance expert for The ChitraHarshaVPK Ventures.";
+                prompt = `Generate a Terms & Conditions for 'The ChitraHarsha Rasmanch' web app. Cover:
+1.  **Account Registration**: User and Job Applicant responsibilities.
+2.  **Virtual ID**: Use of the Virtual ID card.
+3.  **Payments**: Terms for UPI ('The ChitraHarsha VPK Pay') and Crypto ('CHC') payments.
+4.  **Booking & Cancellations**: Policies.
+5.  **Security**: User's responsibility to maintain account security, and our commitment to platform safety (phishing monitoring, etc.).
+6.  **Compliance**: Adherence to all Indian laws.
+${formattingInstruction}`;
+                break;
+              case "faqs":
+                title = "Frequently Asked Questions";
+                systemInstruction =
+                  "You are a customer service representative for The ChitraHarsha Rasmanch.";
+                prompt = `Generate 5-7 FAQs for 'The ChitraHarsha Rasmanch'. Include questions about:
+1.  Your high-tech features (4DX, etc.).
+2.  How secure my data is (mention dark web monitoring, encryption).
+3.  How to apply for a job (mention the many departments).
+4.  The payment methods (UPI and Crypto).
+5.  What the 'Virtual ID' is.
+${formattingInstruction}`;
+                break;
+            }
+
+            titleEl.textContent = title;
+            const content = await fetchGeneratedContent(
+              prompt,
+              systemInstruction
+            );
+            // Set the text content. The 'white-space: pre-wrap' CSS will handle the formatting.
+            bodyEl.textContent = content;
+          });
+        });
+    </script>
+  </body>
+</html>
